@@ -19,6 +19,11 @@ export default function Apply() {
 
     return (
         <div className="form-container">
+            <Link to="/">
+                <a className="link-dark link-offset-2 link-offset-3-hover link-underline-opacity-0 link-underline-opacity-75-hover">
+                    Go back home
+                </a>
+            </Link>
             <div>
                 <p className="h2">{title}</p>
                 <p className="fs-6 fw-lighter">jobId: {id}</p>

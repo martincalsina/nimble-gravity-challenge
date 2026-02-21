@@ -6,3 +6,7 @@
 .job-details > p {
     margin: 0
 }
+
+.apply-btn {
+    height: 100%;
+}

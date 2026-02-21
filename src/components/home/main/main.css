@@ -2,3 +2,9 @@ main {
     padding: 20px;
     margin: 0 5%;
 }
+
+.loading-icon {
+    margin-top: 3rem;
+    width: 3rem;
+    height: 3rem;
+}

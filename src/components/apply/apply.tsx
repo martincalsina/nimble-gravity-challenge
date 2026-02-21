@@ -21,7 +21,7 @@ export default function Apply() {
         <div className="form-container">
             <div>
                 <p className="h2">{title}</p>
-                <p className="fs-6 fw-lighter">{id}</p>
+                <p className="fs-6 fw-lighter">jobId: {id}</p>
             </div>
             <form>
                 <p>Complete the following form with your candidate information to apply.</p>

@@ -46,3 +46,32 @@ export async function getCandidateByEmail(email: string) {
     return result;
 
 }
+
+export type Application = {
+    uuid: string;
+    jobId: string;
+    candidateId: string;
+    applicationId: string;
+    repoUrl: string;
+}
+
+
+
+export async function applyToJob(application: Application) {
+
+    //setTimeout(() => {console.log("ok")}, 3000);
+    //return;
+
+    const url = `${BASE_URL}/api/candidate/apply-to-job`;
+    const request = new Request(url, {method: "POST", body: JSON.stringify(application)})
+
+    const response = await fetch(request);
+
+    if (!response.ok) {
+        throw new Error(`Response status: ${response.status}`)
+    }
+
+    const result = await response.json();
+    return result;
+
+}

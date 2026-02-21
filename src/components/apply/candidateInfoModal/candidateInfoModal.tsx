@@ -62,10 +62,7 @@ export default function CandidateInfoModal({fillFormWith}: Props) {
 
     return (
         <>
-            <button type="button" className="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
-                I don't know my candidate information!
-            </button>
-
+        
             <div className="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                 <div className="modal-dialog">
                     <div className="modal-content">

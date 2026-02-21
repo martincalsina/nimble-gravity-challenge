@@ -1,11 +1,16 @@
+import { Job } from "../../../../nimble-api/nimble-api";
 import JobItem from "./jobItem";
 
-export default function JobsList() {
+type Props = {
+    jobs: Job[];
+}
+
+export default function JobsList({jobs}: Props) {
     return (
         <ul className="list-group list-group-flush">
-            <JobItem title={"Job 1"} id={1}/>
-            <JobItem title={"Job 2"} id={2}/>
-            <JobItem title={"Job 3"} id={3}/>
+            {
+                jobs.map((job) => <JobItem title={job.title} id={job.id}/>)
+            }
         </ul>
     )
 }

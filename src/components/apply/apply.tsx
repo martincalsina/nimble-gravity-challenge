@@ -12,10 +12,9 @@ export default function Apply() {
     const [repoUrl, setRepoUrl] = useState<string>("");
     const jobId = id;
     
-    function fillFormWith(uuid: string, candidateId: string, repoUrl: string) {
+    function fillFormWith(uuid: string, candidateId: string) {
         setUuid(uuid);
         setCandidateId(candidateId);
-        setRepoUrl(repoUrl);
     }
 
     return (
@@ -28,18 +27,18 @@ export default function Apply() {
                 <p>Complete the following form with your candidate information to apply.</p>
                 <div className="input-group mb-3">
                     <span className="input-group-text">UUID</span>
-                    <input onChange={(e) => setUuid(e.target.value)} 
-                    type="text" className="form-control" name="uuid" placeholder="uuid" />
+                    <input onChange={(e) => setUuid(e.target.value)} value={uuid}
+                    type="text" className="form-control" name="UUID" placeholder="a1b2c3d4-..." />
                 </div>
                 <div className="input-group mb-3">
                     <span className="input-group-text">candidateId</span>
-                    <input onChange={(e) => setCandidateId(e.target.value)}  
-                    type="text" className="form-control" name="candidateId" placeholder="candidateid" />
+                    <input onChange={(e) => setCandidateId(e.target.value)} value={candidateId}
+                    type="text" className="form-control" name="candidateId" placeholder="a1b2c3d4" />
                 </div>
                 <div className="input-group mb-3">
                     <span className="input-group-text">Repo URL</span>
-                    <input onChange={(e) => setRepoUrl(e.target.value)}  
-                    type="text" className="form-control" name="repoUrl" placeholder="repo" />
+                    <input onChange={(e) => setRepoUrl(e.target.value)} value={repoUrl}
+                    type="text" className="form-control" name="repoUrl" placeholder="https://github.com/your-user/your-repo" />
                 </div>
             </form>
             <CandidateInfoModal fillFormWith={fillFormWith} />

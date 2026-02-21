@@ -1,13 +1,37 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./candidateInfoModal.css";
+import { Candidate, getCandidateByEmail } from "../../../nimble-api/nimble-api";
 
 type Props = {
-    fillFormWith: (uuid: string, candidateId: string, repoUrl: string) => void;
+    fillFormWith: (uuid: string, candidateId: string) => void;
 }
 
 export default function CandidateInfoModal({fillFormWith}: Props) {
 
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
     const [email, setEmail] = useState<string>("");
+
+    function handleSubmit() {
+
+        const validForm = validateForm();
+
+        if (validForm) {
+            getCandidateByEmail(email)
+            .then((can: Candidate) => {
+                fillFormWith(can.uuid, can.candidateId);
+                closeButtonRef.current?.click();
+                }    
+            )
+            .catch((err: Error) => {
+                console.error(err.message)
+            });
+        }
+
+    }
+
+    function validateForm() {
+        return true;
+    }
 
     return (
         <>
@@ -30,8 +54,8 @@ export default function CandidateInfoModal({fillFormWith}: Props) {
                             </div>
                         </div>
                         <div className="modal-footer">
-                            <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="button" className="btn btn-primary">Submit</button>
+                            <button ref={closeButtonRef} type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button onClick={handleSubmit} type="button" className="btn btn-primary">Submit</button>
                         </div>
                     </div>
                 </div>

@@ -59,9 +59,6 @@ export type Application = {
 
 export async function applyToJob(application: Application) {
 
-    //setTimeout(() => {console.log("ok")}, 3000);
-    //return;
-
     const url = `${BASE_URL}/api/candidate/apply-to-job`;
     const request = new Request(url, {method: "POST", body: JSON.stringify(application)})
 

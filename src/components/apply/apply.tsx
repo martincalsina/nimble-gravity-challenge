@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, redirect, useNavigate, useParams } from "react-router-dom";
 import "./apply.css"
 import CandidateInfoModal from "./candidateInfoModal/candidateInfoModal";
 import { ChangeEvent, useState } from "react";
@@ -17,6 +17,7 @@ type FormErrors = Partial<Record<keyof FormValues, string>>
 export default function Apply() {
 
     const {id, title} = useParams();
+    const navigate = useNavigate();
     
     const [form, setForm] = useState<FormValues>({
         uuid: "",
@@ -24,12 +25,10 @@ export default function Apply() {
         applicationId: "",
         repoUrl: ""
     });
-
     const [errors, setErrors] = useState<FormErrors>({})
-    const jobId = id?.toString();
-    
     const [loading, setLoading] = useState<boolean>(false);
     const [appliedToJob, setAppliedToJob] = useState<boolean>(false);
+    const [applySuccess, setApplySuccess] = useState<boolean>(false);
 
     function fillFormWith(uuid: string, candidateId: string, applicationId: string) {
         setForm(prev => ({
@@ -57,12 +56,14 @@ export default function Apply() {
             delete newErrors[name as keyof FormErrors]
             return newErrors
         })
-        
+
     }
 
     function handleSubmit(e: { preventDefault: () => void; }) {
         
         e.preventDefault();
+
+        setAppliedToJob(false);
 
         const validForm = validateForm();
 
@@ -70,23 +71,26 @@ export default function Apply() {
 
             const jobApplication: Application = {
                 uuid: form.uuid,
-                jobId: jobId!,
+                jobId: id!.toString(),
                 candidateId: form.candidateId,
                 applicationId: form.applicationId,
                 repoUrl: form.repoUrl
             }
 
             setLoading(true);
-
             applyToJob(jobApplication)
             .then(() => {
-                setAppliedToJob(true);
+                setApplySuccess(true);
+                //setTimeout(() => {
+                //    navigate("/");
+                //}, 5000);
             })
             .catch((e) => {
                 console.error(e);
-
+                setApplySuccess(false);
             })
             .finally(() => {
+                setAppliedToJob(true);
                 setLoading(false);
             })
             
@@ -200,7 +204,19 @@ export default function Apply() {
                         </button>
                 }
             </div>
-
+            
+            { 
+                appliedToJob && applySuccess &&
+                <div className="alert alert-success feedback-bar" role="alert">
+                    Your application has been submitted. You will now be redirected to the home page.
+                </div>
+            }      
+            { 
+                appliedToJob && !applySuccess &&
+                <div className="alert alert-danger feedback-bar" role="alert">
+                    An error ocurred while submitting your application. Make sure your candidate information is correct.
+                </div>
+            }      
             <CandidateInfoModal fillFormWith={fillFormWith} />
         </div>
     )

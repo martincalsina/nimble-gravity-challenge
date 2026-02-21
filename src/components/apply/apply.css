@@ -13,3 +13,7 @@
     display: flex;
     justify-content: space-between;
 }
+
+.feedback-bar {
+    margin-top: 20px;
+}

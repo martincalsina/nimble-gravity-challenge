@@ -7,6 +7,7 @@ import Searchbar from "./searchbar/searchbar";
 export default function Main() {
 
     const [jobs, setJobs] = useState<Job[]>([]);
+    const [filteredJobs, setFilteredJobs] = useState<Job[]>([]);
 
     useEffect(() => {
 
@@ -15,6 +16,7 @@ export default function Main() {
             .then((data: Job[]) => {
                 //console.log(data);
                 setJobs(data);
+                setFilteredJobs(() => data);
             })
             .catch((e) => {
                 console.log("An error ocurred while loading the jobs");
@@ -27,8 +29,8 @@ export default function Main() {
 
     return (
         <main>
-            <Searchbar/>
-            <JobsList jobs={jobs}/>
+            <Searchbar jobs={jobs} filteredJobs={filteredJobs} setFilteredJobs={setFilteredJobs}/>
+            <JobsList jobs={filteredJobs}/>
         </main>
     )
 }

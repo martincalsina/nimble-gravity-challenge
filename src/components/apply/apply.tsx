@@ -9,12 +9,14 @@ export default function Apply() {
     
     const [uuid, setUuid] = useState<string>("");
     const [candidateId, setCandidateId] = useState<string>("");
+    const [applicationId, setApplicationId] = useState<string>("");
     const [repoUrl, setRepoUrl] = useState<string>("");
     const jobId = id;
     
-    function fillFormWith(uuid: string, candidateId: string) {
+    function fillFormWith(uuid: string, candidateId: string, applicationId: string) {
         setUuid(uuid);
         setCandidateId(candidateId);
+        setApplicationId(applicationId);
     }
 
     return (
@@ -24,7 +26,7 @@ export default function Apply() {
                     Go back home
                 </a>
             </Link>
-            <div>
+            <div className="job-info">
                 <p className="h2">{title}</p>
                 <p className="fs-6 fw-lighter">jobId: {id}</p>
             </div>
@@ -39,6 +41,11 @@ export default function Apply() {
                     <span className="input-group-text">candidateId</span>
                     <input onChange={(e) => setCandidateId(e.target.value)} value={candidateId}
                     type="text" className="form-control" name="candidateId" placeholder="a1b2c3d4" />
+                </div>
+                <div className="input-group mb-3">
+                    <span className="input-group-text">applicationId</span>
+                    <input onChange={(e) => setApplicationId(e.target.value)} value={applicationId}
+                    type="text" className="form-control" name="applicationId" placeholder="e5f6g7h8" />
                 </div>
                 <div className="input-group mb-3">
                     <span className="input-group-text">Repo URL</span>

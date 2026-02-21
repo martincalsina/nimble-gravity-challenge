@@ -3,7 +3,7 @@ import "./candidateInfoModal.css";
 import { Candidate, getCandidateByEmail } from "../../../nimble-api/nimble-api";
 
 type Props = {
-    fillFormWith: (uuid: string, candidateId: string) => void;
+    fillFormWith: (uuid: string, candidateId: string, applicationId: string) => void;
 }
 
 export default function CandidateInfoModal({fillFormWith}: Props) {
@@ -25,7 +25,7 @@ export default function CandidateInfoModal({fillFormWith}: Props) {
             setLoading(true);
             getCandidateByEmail(email)
             .then((can: Candidate) => {
-                fillFormWith(can.uuid, can.candidateId);
+                fillFormWith(can.uuid, can.candidateId, can.applicationId);
                 closeButtonRef.current?.click();
                 }    
             )

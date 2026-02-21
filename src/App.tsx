@@ -1,24 +1,43 @@
-import React from 'react';
-import logo from './logo.svg';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="app">
+      <header>
+        <h1>Open Nimble Gravity opportunities</h1>
+        <h2>Look for a role that fits you and apply</h2>
       </header>
+      <main>
+        <div>
+            <p>There are 2 jobs available</p>
+            <input type="text"  placeholder="search bar" />
+        </div>
+        <section>
+            <ul>
+              <li>
+                <div>
+                  <p>Job 1 title</p>
+                  <button>apply</button>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <p>Job 2 title</p>
+                  <button>apply</button>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <p>Job 3 title</p>
+                  <button>apply</button>
+                </div>
+              </li>
+            </ul>
+        </section>
+      </main>
+      <footer>
+        <p>Martín Calsina 2026</p>
+      </footer>
     </div>
   );
 }

@@ -106,6 +106,10 @@ export default function Apply() {
             newErrors.uuid = "UUID is required."
         }
 
+        if  (form.uuid.trim() && !validateUuid(form.uuid)) {
+            newErrors.uuid = "UUID must follow a 8-4-4-12 hex format.";
+        }
+
         if (!form.candidateId.trim()) {
             newErrors.candidateId = "Candidate Id is required.";
         }
@@ -122,6 +126,16 @@ export default function Apply() {
 
         return Object.keys(newErrors).length === 0
     
+    }
+
+    // I'm not sure what's the format of the candidate and application ids, but based
+    // on the response of the step 2 API call, this one should follow a 8-4-4-4-12 hex format 
+    function validateUuid(uuid: string) {
+
+        const uuidRegex = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+        
+        return uuidRegex.test(uuid);
+
     }
 
     return (

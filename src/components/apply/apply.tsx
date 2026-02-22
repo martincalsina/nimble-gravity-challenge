@@ -4,6 +4,7 @@ import CandidateInfoModal from "./candidateInfoModal/candidateInfoModal";
 import { ChangeEvent, useState } from "react";
 import { Application, applyToJob } from "../../nimble-api/nimble-api";
 import { FocusEvent } from "react"
+import ApplyInput from "./applyInput/applyInput";
 
 type FormValues = {
   uuid: string
@@ -141,8 +142,10 @@ export default function Apply() {
     return (
         <div className="form-container">
             <Link to="/">
-                <p className="link-dark link-offset-2 link-offset-3-hover link-underline-opacity-0 link-underline-opacity-75-hover">
-                    Go back home
+                <p>
+                    <span className="link-dark link-offset-2 link-offset-3-hover link-underline-dark return-link">
+                        Go back home
+                    </span>
                 </p>
             </Link>
             <div className="job-info">
@@ -151,54 +154,14 @@ export default function Apply() {
             </div>
             <form noValidate onSubmit={handleSubmit} id="apply-form">
                 <p>Complete the following form with your candidate information to apply.</p>
-                <div className="input-group mb-3">
-                    <span className="input-group-text">UUID</span>
-                    <input 
-                    onChange={handleChange} 
-                    onFocus={handleFocus}
-                    value={form.uuid}
-                    type="text" className={`form-control ${errors.uuid ? 'is-invalid' : ''}`} 
-                    name="uuid" placeholder="a1b2c3d4-..." required/>
-                    {
-                        errors.uuid && <div className="invalid-feedback">{errors.uuid}</div>
-                    }
-                </div>
-                <div className="input-group mb-3">
-                    <span className="input-group-text">candidateId</span>
-                    <input 
-                    onChange={handleChange} 
-                    onFocus={handleFocus}
-                    value={form.candidateId}
-                    type="text" className={`form-control ${errors.candidateId ? 'is-invalid' : ''}`} 
-                    name="candidateId" placeholder="a1b2c3d4" required/>
-                    {
-                        errors.candidateId && <div className="invalid-feedback">{errors.candidateId}</div>
-                    }
-                </div>
-                <div className="input-group mb-3">
-                    <span className="input-group-text">applicationId</span>
-                    <input 
-                    onChange={handleChange} 
-                    onFocus={handleFocus}
-                    value={form.applicationId}
-                    type="text" className={`form-control ${errors.applicationId ? 'is-invalid' : ''}`}
-                    name="applicationId" placeholder="e5f6g7h8" required/>
-                    {
-                        errors.applicationId && <div className="invalid-feedback">{errors.applicationId}</div>
-                    }
-                </div>
-                <div className="input-group mb-3">
-                    <span className="input-group-text">Repo URL</span>
-                    <input 
-                    onChange={handleChange} 
-                    onFocus={handleFocus}
-                    value={form.repoUrl}
-                    type="url" className={`form-control ${errors.repoUrl ? 'is-invalid' : ''}`} 
-                    name="repoUrl" placeholder="https://github.com/your-user/your-repo" required/>
-                    {
-                        errors.repoUrl && <div className="invalid-feedback">{errors.repoUrl}</div>
-                    }
-                </div>
+                <ApplyInput label="UUID" name="uuid" type="text" value={form.uuid} placeholder="a1b2c3d4-..." 
+                    error={errors.uuid} handleChange={handleChange} handleFocus={handleFocus}/>
+                <ApplyInput label="Candidate Id" name="candidateId" type="text" value={form.candidateId} placeholder="a1b2c3d4" 
+                    error={errors.candidateId} handleChange={handleChange} handleFocus={handleFocus}/>
+                <ApplyInput label="Application Id" name="applicationId" type="text" value={form.applicationId} placeholder="e5f6g7h8" 
+                    error={errors.applicationId} handleChange={handleChange} handleFocus={handleFocus}/>
+                <ApplyInput label="Repo URL" name="repoUrl" type="url" value={form.repoUrl} placeholder="https://github.com/your-user/your-repo" 
+                    error={errors.repoUrl} handleChange={handleChange} handleFocus={handleFocus}/>
             </form>
 
             <div className="btn-container">

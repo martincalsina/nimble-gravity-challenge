@@ -17,3 +17,13 @@
 .feedback-bar {
     margin-top: 20px;
 }
+
+.return-link {
+    display: inline-block;
+    text-decoration: underline;
+    transition: transform 0.3s ease-in-out;
+}
+
+.return-link:hover {
+    transform: scale(1.1);
+}

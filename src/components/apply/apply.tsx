@@ -1,7 +1,7 @@
 import { Link, redirect, useNavigate, useParams } from "react-router-dom";
 import "./apply.css"
 import CandidateInfoModal from "./candidateInfoModal/candidateInfoModal";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import { Application, applyToJob } from "../../nimble-api/nimble-api";
 import { FocusEvent } from "react"
 import ApplyInput from "./applyInput/applyInput";
@@ -84,9 +84,9 @@ export default function Apply() {
             applyToJob(jobApplication)
             .then(() => {
                 setApplySuccess(true);
-                //setTimeout(() => {
-                //    navigate("/");
-                //}, 5000);
+                setTimeout(() => {
+                    navigate("/");
+                }, 5000);
             })
             .catch((e) => {
                 console.error(e);
@@ -140,6 +140,10 @@ export default function Apply() {
         return uuidRegex.test(uuid);
 
     }
+
+    useEffect(() => {
+        document.title = 'Apply';
+    }, []);
 
     return (
         <div className="form-container">

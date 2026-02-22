@@ -3,6 +3,8 @@ import getJobs, { Job } from "../../../nimble-api/nimble-api";
 import JobsList from "./jobslist/jobslist";
 import "./main.css";
 import Searchbar from "./searchbar/searchbar";
+import FeedbackBar from "../../shared/feedbackBar";
+import LoadingIcon from "./loading/loadingIcon";
 
 export default function Main() {
 
@@ -24,7 +26,7 @@ export default function Main() {
                 setJobs(data);
                 setFilteredJobs(() => data);
             })
-            .catch((e) => {
+            .catch(() => {
                 console.log("An error ocurred while loading the jobs");
                 setRequestFailed(true);
             })
@@ -41,20 +43,9 @@ export default function Main() {
         <main>
             <Searchbar jobs={jobs} filteredJobs={filteredJobs} setFilteredJobs={setFilteredJobs}/>
             <JobsList jobs={filteredJobs}/>
-            {
-                loading &&
-                <div className="text-center">
-                    <div className="spinner-border loading-icon" role="status">
-                        <span className="visually-hidden">Loading...</span>
-                    </div>
-                </div>
-            }
-            {
-                requestFailed &&
-                <div className="alert alert-danger" role="alert">
-                    An error ocurred while loading the open jobs, please try reloading the page.
-                </div>
-            }
+            <LoadingIcon show={loading}/>
+            <FeedbackBar show={requestFailed} success={false}
+                text="An error ocurred while loading the open jobs, please try reloading the page." />
         </main>
     )
 }

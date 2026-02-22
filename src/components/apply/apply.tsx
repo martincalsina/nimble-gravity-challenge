@@ -5,6 +5,8 @@ import { ChangeEvent, useState } from "react";
 import { Application, applyToJob } from "../../nimble-api/nimble-api";
 import { FocusEvent } from "react"
 import ApplyInput from "./applyInput/applyInput";
+import SubmitButton from "./buttons/submitButton";
+import FeedbackBar from "../shared/feedbackBar";
 
 type FormValues = {
   uuid: string
@@ -168,32 +170,14 @@ export default function Apply() {
                 <button type="button" className="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
                     I don't know my candidate information!
                 </button>
-                {
-                    !loading
-                        ?
-                        <button type="submit" form="apply-form" className="btn btn-primary">
-                            Submit
-                        </button>
-                        :
-                        <button className="btn btn-primary" type="button" disabled>
-                            <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                            Loading...
-                        </button>
-                }
+                <SubmitButton loading={loading} form="apply-form"/>
             </div>
             
-            { 
-                appliedToJob && applySuccess &&
-                <div className="alert alert-success feedback-bar" role="alert">
-                    Your application has been submitted. You will now be redirected to the home page.
-                </div>
-            }      
-            { 
-                appliedToJob && !applySuccess &&
-                <div className="alert alert-danger feedback-bar" role="alert">
-                    An error ocurred while submitting your application. Make sure your candidate information is correct.
-                </div>
-            }      
+            <FeedbackBar show={appliedToJob && applySuccess} success={applySuccess} 
+                text="Your application has been submitted. You will now be redirected to the home page."/>
+            <FeedbackBar show={appliedToJob && !applySuccess} success={applySuccess}
+                text="An error ocurred while submitting your application. Make sure your candidate information is correct."/>      
+            
             <CandidateInfoModal fillFormWith={fillFormWith} />
         </div>
     )

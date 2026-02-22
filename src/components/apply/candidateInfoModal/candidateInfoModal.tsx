@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import "./candidateInfoModal.css";
 import { Candidate, getCandidateByEmail } from "../../../nimble-api/nimble-api";
+import SubmitButton from "../buttons/submitButton";
 
 type Props = {
     fillFormWith: (uuid: string, candidateId: string, applicationId: string) => void;
@@ -71,7 +72,7 @@ export default function CandidateInfoModal({fillFormWith}: Props) {
                             <h1 className="modal-title fs-5" id="staticBackdropLabel">Get your data</h1>
                         </div>
 
-                        <form noValidate onSubmit={handleSubmit}>
+                        <form id="candidate-info-form" noValidate onSubmit={handleSubmit}>
 
                             <div className="modal-body">
                                 <p>You can easily obtain you candidate information by submiting your email and get the form autofilled.</p>
@@ -96,18 +97,7 @@ export default function CandidateInfoModal({fillFormWith}: Props) {
                                 <button ref={closeButtonRef} onClick={handleClose} type="button" className="btn btn-secondary" data-bs-dismiss="modal">
                                     Close
                                 </button>
-                                {
-                                    !loading
-                                        ?
-                                        <button type="submit" className="btn btn-primary">
-                                            Submit
-                                        </button>
-                                        :
-                                        <button className="btn btn-primary" type="button" disabled>
-                                            <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                            Loading...
-                                        </button>
-                                }
+                                <SubmitButton loading={loading} form="candidate-info-form"/>
                             </div>
 
                         </form>

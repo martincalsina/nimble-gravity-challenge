@@ -1,0 +1,25 @@
+.form-container {
+    padding: 20px;
+    margin: 0 10%;
+    margin-top: 5vh;
+    height: 100vh;
+}
+
+.job-info {
+    padding-top: 15px;
+}
+
+.btn-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.return-link {
+    display: inline-block;
+    text-decoration: underline;
+    transition: transform 0.3s ease-in-out;
+}
+
+.return-link:hover {
+    transform: scale(1.1);
+}

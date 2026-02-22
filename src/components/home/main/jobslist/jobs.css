@@ -1,0 +1,12 @@
+.job-item {
+    display: flex;
+    justify-content: space-between;
+}
+
+.job-details > p {
+    margin: 0
+}
+
+.apply-btn {
+    height: 100%;
+}
